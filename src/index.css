@@ -1,7 +1,820 @@
-.error{
-    color: red
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ==============================
+   FindIt - Color Palette
+================================ */
+
+:root {
+  --primary: #494460;
+  --primary-light: #716987;
+  --lavender: #9188AA;
+  --soft-lavender: #D8D2E4;
+  --lavender-mist: #F0EDF4;
+  --cream: #FAF9F6;
+  --beige: #E8E1D3;
+  --white: #FFFFFF;
+  --text: #373442;
+  --text-muted: #777184;
+  --border: #E7E2EB;
+  --success: #719985;
+  --danger: #C76D78;
+  --warning: #C49A62;
+  --shadow: 0 8px 24px rgba(73, 68, 96, 0.08);
 }
 
-nav a{
-    margin-right: 10px
+/* ==============================
+   Global
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--primary);
+  font-family: 'Playfair Display', serif;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 25px;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+/* ==============================
+   Navbar
+================================ */
+
+nav {
+  background: var(--primary);
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: 0 4px 16px rgba(55, 52, 66, 0.12);
+}
+
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  margin-right: 10px;
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+nav a:hover {
+  color: var(--soft-lavender);
+}
+
+/* ==============================
+   Main Layout
+================================ */
+
+main {
+  width: min(1100px, 90%);
+  margin: 45px auto;
+  padding: 30px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* ==============================
+   Cards
+================================ */
+
+article {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 18px 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+article:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+article img {
+  width: 100%;
+  max-width: 280px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* ==============================
+   Forms
+================================ */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 650px;
+}
+
+label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 3px rgba(145, 136, 170, 0.15);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ==============================
+   Buttons
+================================ */
+
+button {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==============================
+   Links
+================================ */
+
+a {
+  color: var(--primary-light);
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+a:hover {
+  color: var(--lavender);
+}
+
+/* ==============================
+   Status & Messages
+================================ */
+
+.error {
+  color: var(--danger);
+  background: #FBF0F1;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.success {
+  color: var(--success);
+}
+
+/* ==============================
+   Responsive
+================================ */
+
+@media (max-width: 650px) {
+  main {
+    width: 94%;
+    margin: 22px auto;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  nav {
+    padding: 15px 4%;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 13px;
+    margin-right: 4px;
+  }
+}
+
+
+/* ==============================
+   Homepage - FindIt
+================================ */
+
+.homepage {
+  width: 100%;
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  padding: 65px;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #494460, #716987);
+  box-shadow: 0 15px 35px rgba(73, 68, 96, 0.18);
+}
+
+.hero::after {
+  content: "⌕";
+  position: absolute;
+  right: 55px;
+  bottom: -100px;
+  font-size: 350px;
+  line-height: 1;
+  color: rgba(255,255,255,0.07);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.hero-label {
+  color: #D8D2E4;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(38px, 5vw, 58px);
+  margin: 20px 0;
+}
+
+.hero-content > p:not(.hero-label) {
+  color: #E8E4EF;
+  font-size: 16px;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.hero-buttons a {
+  padding: 13px 23px;
+  border-radius: 10px;
+  background: #D8D2E4;
+  color: #494460;
+  font-weight: 700;
+}
+
+.hero-buttons a + a {
+  background: transparent;
+  border: 1px solid #D8D2E4;
+  color: white;
+}
+
+.hero-buttons a:hover {
+  transform: translateY(-3px);
+  background: white;
+  color: #494460;
+}
+
+/* How it works */
+
+.how-it-works {
+  padding: 15px 5px;
+}
+
+.how-it-works > h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.steps > div {
+  background: white;
+  padding: 27px;
+  border: 1px solid #E7E2EB;
+  border-radius: 18px;
+  box-shadow: 0 7px 20px rgba(73,68,96,0.05);
+  transition: 0.25s ease;
+}
+
+.steps > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(73,68,96,0.1);
+}
+
+.steps h3 {
+  color: #9188AA;
+  font-size: 21px;
+}
+
+.steps p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ==============================
+   All Items
+================================ */
+
+main:not(.homepage) > div:has(> article) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+main:not(.homepage) > div:has(> article) article {
+  margin: 0;
+  padding: 15px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px rgba(73,68,96,0.07);
+}
+
+main:not(.homepage) > div:has(> article) article img {
+  width: 100%;
+  max-width: none;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+
+main:not(.homepage) > div:has(> article) article h2 {
+  margin-bottom: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+  .hero {
+    padding: 35px 25px;
+    min-height: 350px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  main:not(.homepage) > div:has(> article) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  main:not(.homepage) > div:has(> article) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==============================
+   FindIt Item Cards
+================================ */
+
+main:not(.homepage) > div:has(> article) article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  background: #FFFFFF;
+  border: 1px solid #E7E2EB;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(73, 68, 96, 0.06);
+  transition: all 0.3s ease;
+}
+
+main:not(.homepage) > div:has(> article) article:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(73, 68, 96, 0.13);
+  border-color: #D8D2E4;
+}
+
+main:not(.homepage) > div:has(> article) article img {
+  width: 100%;
+  height: 220px;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 15px;
+  margin: 0;
+}
+
+main:not(.homepage) > div:has(> article) article h2 {
+  font-size: 23px;
+  margin: 8px 0 0;
+  color: #494460;
+}
+
+main:not(.homepage) > div:has(> article) article p {
+  margin: 0;
+  font-size: 14px;
+  color: #777184;
+}
+
+main:not(.homepage) > div:has(> article) article p:last-of-type {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #F0EDF4;
+  color: #494460;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+main:not(.homepage) > div:has(> article) article a {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  margin-top: auto;
+  border-radius: 10px;
+  background: #494460;
+  color: white;
+  font-size: 13px;
+  transition: 0.25s ease;
+}
+
+main:not(.homepage) > div:has(> article) article a:hover {
+  background: #9188AA;
+  color: white;
+}
+
+/* Empty state */
+
+main:not(.homepage) > p {
+  padding: 35px;
+  text-align: center;
+  background: #F0EDF4;
+  border-radius: 16px;
+  color: #777184;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  main:not(.homepage) > div:has(> article) article img {
+    height: 190px;
+  }
+}
+
+
+/* ==============================
+   Dashboard
+================================ */
+
+.dashboard {
+  max-width: 1150px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 10px 0;
+}
+
+.dashboard-hero {
+  background: linear-gradient(120deg, #494460, #716987);
+  border-radius: 24px;
+  padding: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  color: white;
+  box-shadow: 0 12px 30px rgba(73, 68, 96, 0.15);
+}
+
+.dashboard-hero .dashboard-label {
+  color: #D8D2E4;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard-hero h1 {
+  color: white;
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.dashboard-hero > div:first-child > p:last-child {
+  color: #E8E4EF;
+}
+
+.dashboard-hero-icon {
+  font-size: 125px;
+  color: rgba(255,255,255,0.15);
+  line-height: 1;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 28px 0 38px;
+}
+
+.stat-card {
+  padding: 23px;
+  border-radius: 18px;
+  border: 1px solid rgba(73,68,96,0.06);
+  transition: 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-lavender {
+  background: #F0EDF4;
+}
+
+.stat-beige {
+  background: #E8E1D3;
+}
+
+.stat-green {
+  background: #E8EDE5;
+}
+
+.stat-rose {
+  background: #F1E7EC;
+}
+
+.stat-icon {
+  font-size: 25px;
+}
+
+.stat-card h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 34px;
+  margin: 12px 0 0;
+  color: #494460;
+}
+
+.stat-card p {
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+
+/* Sections */
+
+.dashboard-actions,
+.dashboard-recent {
+  margin-top: 38px;
+}
+
+.dashboard-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2 {
+  margin: 5px 0;
+}
+
+.dashboard-label {
+  color: #9188AA;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+/* Quick Actions */
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  border: 1px solid #E7E2EB;
+  border-radius: 17px;
+  padding: 20px;
+  color: #494460;
+  transition: 0.25s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(73,68,96,0.08);
+}
+
+.action-card > span:first-child {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #F0EDF4;
+  border-radius: 14px;
+  color: #716987;
+  font-size: 27px;
+}
+
+.action-card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  margin: 0;
+}
+
+.action-card p {
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+.action-arrow {
+  margin-left: auto;
+  font-size: 20px;
+}
+
+/* Recent Items */
+
+.recent-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.recent-item-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  margin: 0;
+  background: white;
+  border: 1px solid #E7E2EB;
+  border-radius: 17px;
+}
+
+.recent-item-card img,
+.recent-item-placeholder {
+  width: 115px;
+  height: 115px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 13px;
+}
+
+.recent-item-placeholder {
+  display: grid;
+  place-items: center;
+  background: #F0EDF4;
+  color: #9188AA;
+  font-size: 45px;
+}
+
+.recent-item-info {
+  min-width: 0;
+}
+
+.recent-item-type {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #F0EDF4;
+  color: #494460;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.recent-item-info h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  margin: 8px 0 3px;
+}
+
+.recent-item-info p {
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.recent-item-info a {
+  font-size: 12px;
+}
+
+.dashboard-empty {
+  padding: 30px;
+  background: #F0EDF4;
+  border-radius: 16px;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recent-items-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .dashboard-hero {
+    padding: 28px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 27px;
+  }
+
+  .dashboard-hero-icon {
+    display: none;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-item-card img,
+  .recent-item-placeholder {
+    width: 90px;
+    height: 100px;
+  }
 }
