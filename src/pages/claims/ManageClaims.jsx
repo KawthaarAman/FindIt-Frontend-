@@ -1,47 +1,52 @@
 import { useEffect, useState } from "react"
 import { getAllClaims, updateClaim } from "../../services/claimService"
+import { useAuth } from "../../context/AuthContext"
 
 function ManageClaims() {
+  const { user } = useAuth()
+
   const [claims, setClaims] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [updatingId, setUpdatingId] = useState(null)
 
-  useEffect(() => {
-    async function fetchClaims() {
-      try {
-        const data = await getAllClaims()
-        setClaims(data)
-      } catch (err) {
-        setError(
-          err.response?.data?.message || "Failed to load claims"
-        )
-      } finally {
-        setLoading(false)
-      }
-    }
+  async function fetchClaims() {
+    try {
+      setError("")
 
-    fetchClaims()
-  }, [])
+      const data = await getAllClaims()
+      const currentUserId = user?._id || user?.id
+
+      const myItemClaims = data.filter((claim) => {
+        const itemOwnerId = claim.item?.user?._id || claim.item?.user
+
+        return String(itemOwnerId) === String(currentUserId)
+      })
+
+      setClaims(myItemClaims)
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to load claims")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (user) fetchClaims()
+  }, [user])
 
   async function handleClaimStatus(claimId, status) {
     try {
       setUpdatingId(claimId)
       setError("")
 
-      const updatedClaim = await updateClaim(claimId, { status })
+      await updateClaim(claimId, { status })
 
-      setClaims((currentClaims) =>
-        currentClaims.map((claim) =>
-          claim._id === claimId
-            ? { ...claim, ...updatedClaim }
-            : claim
-        )
-      )
+      // Reload claims because accepting one claim
+      // automatically rejects other pending claims for the same item
+      await fetchClaims()
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Failed to update claim"
-      )
+      setError(err.response?.data?.message || "Failed to update claim")
     } finally {
       setUpdatingId(null)
     }
@@ -80,7 +85,7 @@ function ManageClaims() {
                     onClick={() =>
                       handleClaimStatus(claim._id, "Accepted")
                     }
-                    disabled={updatingId === claim._id}
+                    disabled={updatingId !== null}
                   >
                     {updatingId === claim._id ? "Updating..." : "Accept"}
                   </button>
@@ -89,7 +94,7 @@ function ManageClaims() {
                     onClick={() =>
                       handleClaimStatus(claim._id, "Rejected")
                     }
-                    disabled={updatingId === claim._id}
+                    disabled={updatingId !== null}
                   >
                     {updatingId === claim._id ? "Updating..." : "Reject"}
                   </button>

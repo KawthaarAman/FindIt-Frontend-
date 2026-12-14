@@ -4,18 +4,20 @@
 
 FindIt is a web application that helps people find their lost belongings or report items they have found.
 
-Users can create an account, report lost or found items, upload pictures, and provide details such as the item's name, description, category, location, and date.
+Users can create an account, sign in, report lost or found items, and provide important details such as the item's title, description, category, location, date, and image URL.
 
-If someone finds an item that belongs to another person, the owner can submit a claim request. The person who reported the found item can review the request and accept or reject it.
+Users can browse reported items and view their details. If someone recognizes a found item as their own, they can submit a claim request. The person who reported the found item can review the request and accept or reject it.
 
-The main goal of FindIt is to make it easier for people to find and return lost belongings.
+When a claim is accepted, the item status is automatically updated to Returned, and any other pending claims for that item are rejected.
+
+The main goal of FindIt is to make it easier for people to report, find, and return lost belongings.
 
 ## Live Application
 
 The application has not been deployed yet.
 
-- **Frontend:** [Deployed Frontend URL]()
-- **Backend API:** [Deployed Backend URL]()
+- **Frontend:** Not deployed yet
+- **Backend API:** Not deployed yet
 - **Frontend Repository:** [FindIt Frontend](https://github.com/KawthaarAman/FindIt-Frontend-.git)
 - **Backend Repository:** [FindIt Backend](https://github.com/KawthaarAman/FindIt-Backend-.git)
 
@@ -23,15 +25,15 @@ The application has not been deployed yet.
 
 ### Home Page
 
-![Home Page](./image10.png)
+![Home Page]()
 
 ### Sign Up and Sign In
 
-![Sign Up](./image8.png)
+![Sign Up](./.png)
 
 ### Dashboard
 
-![Dashboard](./image6.png)
+![Dashboard](./.png)
 
 ### Browse Items
 
@@ -39,9 +41,11 @@ The application has not been deployed yet.
 
 ### Item Details
 
-### My Reports
+### My Items
 
 ### My Claims
+
+### Manage Claims
 
 ## Technologies Used
 
@@ -49,27 +53,27 @@ The application has not been deployed yet.
 - Vite
 - React Router
 - Axios
-- Leaflet
-- React Leaflet
 - CSS
+- JavaScript
 
 ## Features
 
 - User registration and login
-- Authentication and protected routes
+- Authentication using JWT
+- Protected routes for authenticated users
 - Report lost items
 - Report found items
-- Upload item images
+- Add item details, including title, description, category, location, date, and image URL
 - Browse all reported items
-- Search and filter items by category, type, and location
 - View detailed item information
-- Create, edit, and delete item reports
-- Submit requests to claim found items
+- View and manage personal item reports
+- Update and delete item reports
+- Submit claim requests for found items
+- View submitted claims and track their status
+- View and manage received claim requests
 - Accept or reject claim requests
-- View personal reports
-- View submitted and received claims
-- Dashboard with lost and found statistics
-- Potential matches between lost and found items
+- Automatically update an item to Returned when a claim is accepted
+- Automatically reject other pending claims for the same item
 
 ## Project Structure
 
@@ -78,18 +82,30 @@ src/
 ├── assets/
 ├── components/
 │   ├── Navbar.jsx
-│   └── ProtectedRoute.jsx
+│   ├── ProtectedRoute.jsx
+│   └── ItemCard.jsx
 ├── context/
 │   └── AuthContext.jsx
 ├── pages/
 │   ├── auth/
 │   │   ├── SigninPage.jsx
 │   │   └── SignupPage.jsx
+│   ├── items/
+│   │   ├── AllItems.jsx
+│   │   ├── ItemDetails.jsx
+│   │   ├── AddItem.jsx
+│   │   └── MyItems.jsx
+│   ├── claims/
+│   │   ├── SubmitClaim.jsx
+│   │   ├── MyClaims.jsx
+│   │   └── ManageClaims.jsx
 │   ├── Dashboard.jsx
 │   └── Homepage.jsx
 ├── services/
 │   ├── api.js
 │   ├── authService.js
+│   ├── itemService.js
+│   └── claimService.js
 ├── App.jsx
 ├── index.css
 └── main.jsx
@@ -152,41 +168,38 @@ http://localhost:5173
 | `/` | Home Page | Public |
 | `/sign-up` | Sign Up | Public |
 | `/sign-in` | Sign In | Public |
-| `/dashboard` | Dashboard | Authenticated |
 | `/items` | Browse Items | Public |
-| `/items/add` | Report an Item | Authenticated |
-| `/items/my` | My Reports | Authenticated |
-| `/items/:id` | Item Details | Public |
-| `/items/:id/edit` | Edit Item | Owner Only |
-| `/claims` | My Claims | Authenticated |
-| `/claims/:id` | Claim Details | Authorized User |
+| `/items/:itemId` | Item Details | Public |
+| `/dashboard` | Dashboard | Authenticated |
+| `/items/new` | Report an Item | Authenticated |
+| `/my-items` | My Items | Authenticated |
+| `/items/:itemId/claim` | Submit a Claim | Authenticated |
+| `/my-claims` | My Claims | Authenticated |
+| `/manage-claims` | Manage Claims | Authenticated |
 
 ## User Stories
 
-- As a user, I want to create an account and log in so I can access the FindIt platform.
-- As a user, I want to browse reported items so I can search for my lost belongings.
+- As a user, I want to create an account and sign in so I can access the FindIt platform.
+- As a user, I want to browse reported items so I can look for my lost belongings.
 - As a user, I want to report a lost item so others can help me find it.
-- As a user, I want to report a found item so its owner can find it.
-- As a user, I want to upload item pictures so people can identify the items easily.
-- As a user, I want to view item details so I can learn more about a lost or found item.
-- As a user, I want to search for items by keyword so I can find specific belongings.
-- As a user, I want to filter items by category, type, and location so I can find relevant results.
-- As a user, I want to edit my item reports so I can update incorrect or outdated information.
-- As a user, I want to delete my item reports so I can remove posts that are no longer needed.
-- As a user, I want to submit a claim request so I can prove that a found item belongs to me.
+- As a user, I want to report a found item so its owner can identify and claim it.
+- As a user, I want to provide item details and location so others can recognize the item.
+- As a user, I want to view item details so I can learn more about a reported item.
+- As a user, I want to manage my reports so I can update or remove them when needed.
+- As a user, I want to submit a claim request so I can identify an item that belongs to me.
 - As a user, I want to view my submitted claims so I can track their status.
-- As a user, I want to accept or reject claim requests for items I have found.
-- As a user, I want to view my dashboard so I can see an overview of lost and found items.
-- As a user, I want to see potential matches between lost and found items so I can find my belongings more easily.
+- As a user, I want to review claims submitted for my found items.
+- As a user, I want to accept or reject claim requests so I can manage the return of found items.
 
 ## Future Enhancements
 
-- **In-App Messaging:** Allow users to communicate directly with each other through the platform.
-- **Notifications:** Notify users when they receive new claim requests or when their request status changes.
-- **Advanced Search and Filters:** Allow users to filter items by category, type, date, and location.
+- **Advanced Search and Filters:** Allow users to search and filter items by keywords, category, type, date, and location.
+- **Interactive Map:** Allow users to select and view reported item locations on an interactive map.
 - **Potential Item Matching:** Suggest possible matches between lost and found items based on their descriptions, categories, and locations.
-- **Interactive Map:** Allow users to view reported items based on their locations.
+- **In-App Messaging:** Allow users to communicate directly with each other through the platform.
+- **Notifications:** Notify users when they receive new claim requests or when their claim status changes.
 - **Email Notifications:** Send email updates when claim requests are accepted or rejected.
+- **Image Upload:** Allow users to upload item images directly instead of providing an image URL.
 
 ## Credits
 
@@ -194,6 +207,4 @@ http://localhost:5173
 - [Vite](https://vite.dev/) – Development server and build tool.
 - [React Router](https://reactrouter.com/) – Application routing.
 - [Axios](https://axios-http.com/) – HTTP requests to the backend API.
-- [Leaflet](https://leafletjs.com/) – Interactive maps.
-- [React Leaflet](https://react-leaflet.js.org/) – React components for Leaflet maps.
 - [ChatGPT](https://chatgpt.com/) – Assistance with UI styling, CSS improvements, and documentation.

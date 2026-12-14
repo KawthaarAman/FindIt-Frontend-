@@ -1,3 +1,4 @@
+
 import { Link, useNavigate } from "react-router"
 import { useAuth } from "../context/AuthContext"
 
@@ -23,6 +24,7 @@ function Navbar() {
           <Link to="/items/new">Report Item</Link>
           <Link to="/my-items">My Items</Link>
           <Link to="/my-claims">My Claims</Link>
+          <Link to="/manage-claims">Manage Claims</Link>
 
           <button onClick={handleLogout}>
             Sign Out
@@ -38,4 +40,4 @@ function Navbar() {
   )
 }
 
-export default Navbar
+expor default Navbar

@@ -17,7 +17,7 @@ async function createClaim(formData) {
 
 async function updateClaim(claimId, formData) {
   const response = await api.put(`/claims/${claimId}`, formData)
-  return response.data
+  return response.data.claim
 }
 
 async function deleteClaim(claimId) {
