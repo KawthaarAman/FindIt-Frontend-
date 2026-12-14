@@ -15,17 +15,18 @@ function Navbar() {
       <Link to="/">FindIt</Link>
 
       <Link to="/">Home</Link>
-      <Link to="/items">Browse Items</Link>
 
       {user ? (
         <>
           <Link to="/dashboard">Dashboard</Link>
+          <Link to="/items">Browse Items</Link>
           <Link to="/items/new">Report Item</Link>
           <Link to="/my-items">My Items</Link>
           <Link to="/my-claims">My Claims</Link>
-          <Link to="/manage-claims">Manage Claims</Link>
 
-          <button onClick={handleLogout}>Sign Out</button>
+          <button onClick={handleLogout}>
+            Sign Out
+          </button>
         </>
       ) : (
         <>
