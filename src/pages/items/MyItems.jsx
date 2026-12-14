@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { getAllItems, deleteItem } from "../../services/itemService"
 import { useAuth } from "../../context/AuthContext"
 
 function MyItems() {
   const { user } = useAuth()
+  const navigate = useNavigate()
 
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -91,13 +92,17 @@ function MyItems() {
               <p>Type: {item.type}</p>
               <p>Status: {item.status}</p>
 
-              <Link to={`/items/${item._id}`}>
+              <button
+                type="button"
+                onClick={() => navigate(`/items/${item._id}`)}
+              >
                 View Details
-              </Link>
+              </button>
 
-              {" | "}
-
-              <button onClick={() => handleDelete(item._id)}>
+              <button
+                type="button"
+                onClick={() => handleDelete(item._id)}
+              >
                 Delete
               </button>
             </article>

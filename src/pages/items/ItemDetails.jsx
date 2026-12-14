@@ -89,11 +89,17 @@ function ItemDetails() {
 
       {isOwner && (
         <>
-          <Link to={`/items/${item._id}/edit`}>
+          <button
+            type="button"
+            onClick={() => navigate(`/items/${item._id}/edit`)}
+          >
             Edit Item
-          </Link>
+          </button>
 
-          <button onClick={handleDelete}>
+          <button
+            type="button"
+            onClick={handleDelete}
+          >
             Delete Item
           </button>
         </>
