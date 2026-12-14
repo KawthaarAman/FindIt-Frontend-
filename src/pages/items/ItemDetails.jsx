@@ -59,63 +59,87 @@ function ItemDetails() {
     !isOwner
 
   return (
-    <main>
-      <Link to="/items">Back to Items</Link>
+    <main className="item-details-page">
+      <Link to="/items" className="back-link">
+        ← Back to Items
+      </Link>
 
-      <h1>{item.title}</h1>
+      <div className="item-details-card">
+        <h1>{item.title}</h1>
 
-      {item.imageUrl ? (
-        <img
-          src={item.imageUrl}
-          alt={item.title}
-          width="400"
-        />
-      ) : (
-        <p>No image available</p>
-      )}
+        <div className="item-details-image">
+          {item.imageUrl ? (
+            <img
+              src={item.imageUrl}
+              alt={item.title}
+            />
+          ) : (
+            <p>No image available</p>
+          )}
+        </div>
 
-      <h2>Description</h2>
-      <p>{item.description}</p>
+        <section className="details-box">
+          <h2>Description</h2>
+          <p>{item.description}</p>
+        </section>
 
-      <h2>Item Information</h2>
-      <p>Category: {item.category}</p>
-      <p>Location: {item.location}</p>
-      <p>Date Reported: {new Date(item.date).toLocaleDateString()}</p>
-      <p>Type: {item.type}</p>
-      <p>Status: {item.status}</p>
+        <section className="details-box">
+          <h2>Item Information</h2>
 
-      <h2>Reported By</h2>
-      <p>{item.user?.username || "Unknown user"}</p>
+          <div className="information-grid">
+            <p><strong>Category:</strong> {item.category}</p>
+            <p><strong>Location:</strong> {item.location}</p>
+            <p>
+              <strong>Date Reported:</strong>{" "}
+              {new Date(item.date).toLocaleDateString()}
+            </p>
+            <p><strong>Type:</strong> {item.type}</p>
+            <p><strong>Status:</strong> {item.status}</p>
+          </div>
+        </section>
 
-      {isOwner && (
-        <>
-          <button
-            type="button"
-            onClick={() => navigate(`/items/${item._id}/edit`)}
-          >
-            Edit Item
-          </button>
+        <section className="details-box">
+          <h2>Reported By</h2>
+          <p>{item.user?.username || "Unknown user"}</p>
+        </section>
 
-          <button
-            type="button"
-            onClick={handleDelete}
-          >
-            Delete Item
-          </button>
-        </>
-      )}
+        <div className="item-details-actions">
+          {isOwner && (
+            <>
+              <button
+                type="button"
+                onClick={() => navigate(`/items/${item._id}/edit`)}
+                className="edit-button"
+              >
+                Edit Item
+              </button>
 
-      {canClaim && (
-        <Link to={`/items/${item._id}/claim`}>
-          Submit a Claim
-        </Link>
-      )}
+              <button
+                type="button"
+                onClick={handleDelete}
+                className="delete-button"
+              >
+                Delete Item
+              </button>
+            </>
+          )}
 
-      {!user && item.type === "Found" && item.status === "Open" && (
-        <p>
-          <Link to="/sign-in">Sign in</Link> to submit a claim.
-        </p>
-      )}
+          {canClaim && (
+            <Link
+              to={`/items/${item._id}/claim`}
+              className="claim-button"
+            >
+              Submit a Claim
+            </Link>
+          )}
+        </div>
+
+        {!user && item.type === "Found" && item.status === "Open" && (
+          <p className="sign-in-message">
+            <Link to="/sign-in">Sign in</Link> to submit a claim.
+          </p>
+        )}
+      </div>
     </main>
   )
 }

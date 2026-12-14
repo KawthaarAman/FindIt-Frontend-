@@ -5,7 +5,6 @@ import { useAuth } from "../../context/AuthContext"
 
 function MyItems() {
   const { user } = useAuth()
-  const navigate = useNavigate()
 
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -92,17 +91,11 @@ function MyItems() {
               <p>Type: {item.type}</p>
               <p>Status: {item.status}</p>
 
-              <button
-                type="button"
-                onClick={() => navigate(`/items/${item._id}`)}
-              >
+              <Link to={`/items/${item._id}`}>
                 View Details
-              </button>
+              </Link>
 
-              <button
-                type="button"
-                onClick={() => handleDelete(item._id)}
-              >
+              <button onClick={() => handleDelete(item._id)}>
                 Delete
               </button>
             </article>

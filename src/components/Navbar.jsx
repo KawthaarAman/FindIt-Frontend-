@@ -11,30 +11,39 @@ function Navbar() {
   }
 
   return (
-    <nav>
-      <Link to="/">FindIt</Link>
+    <nav className="navbar">
+      <div className="navbar-logo">
+        <span>Find</span>
+        <span>It.</span>
+      </div>
 
-      <Link to="/">Home</Link>
+      <div className="navbar-links">
+        <Link to="/">Home</Link>
 
-      {user ? (
-        <>
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="/items">Browse Items</Link>
-          <Link to="/items/new">Report Item</Link>
-          <Link to="/my-items">My Items</Link>
-          <Link to="/my-claims">My Claims</Link>
-          <Link to="/manage-claims">Manage Claims</Link>
+        {user ? (
+          <>
+            <Link to="/dashboard">Dashboard</Link>
+            <Link to="/items">Browse Items</Link>
+            <Link to="/items/new">Report Item</Link>
+            <Link to="/my-items">My Items</Link>
+            <Link to="/my-claims">My Claims</Link>
+            <Link to="/manage-claims">Manage Claims</Link>
+          </>
+        ) : (
+          <>
+            <Link to="/sign-up">Sign Up</Link>
+            <Link to="/sign-in">Sign In</Link>
+          </>
+        )}
+      </div>
 
+      <div className="navbar-actions">
+        {user && (
           <button onClick={handleLogout}>
             Sign Out
           </button>
-        </>
-      ) : (
-        <>
-          <Link to="/sign-up">Sign Up</Link>
-          <Link to="/sign-in">Sign In</Link>
-        </>
-      )}
+        )}
+      </div>
     </nav>
   )
 }
