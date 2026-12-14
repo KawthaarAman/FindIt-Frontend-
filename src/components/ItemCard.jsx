@@ -15,12 +15,13 @@ function ItemCard({ item }) {
 
       <h2>{item.title}</h2>
 
-      <p>{item.description}</p>
+      <p>{item.category}</p>
 
-      <p>Category: {item.category}</p>
-      <p>Location: {item.location}</p>
-      <p>Type: {item.type}</p>
-      <p>Status: {item.status}</p>
+      <p>{item.location}</p>
+
+      <p>
+        {item.type} · {item.status}
+      </p>
 
       <Link to={`/items/${item._id}`}>
         View Details
