@@ -4,7 +4,7 @@ import { getItemById } from "../../services/itemService"
 import { useAuth } from "../../context/AuthContext"
 
 function ItemDetails() {
-  const { id } = useParams()
+  const { itemId } = useParams()
   const { user } = useAuth()
 
   const [item, setItem] = useState(null)
@@ -14,7 +14,7 @@ function ItemDetails() {
   useEffect(() => {
     async function fetchItem() {
       try {
-        const data = await getItemById(id)
+        const data = await getItemById(itemId)
         setItem(data)
       } catch (err) {
         setError(
@@ -26,7 +26,7 @@ function ItemDetails() {
     }
 
     fetchItem()
-  }, [id])
+  }, [itemId])
 
   if (loading) return <p>Loading item...</p>
 
