@@ -1,4 +1,3 @@
-
 import { Link, useNavigate } from "react-router"
 import { useAuth } from "../context/AuthContext"
 
@@ -40,4 +39,4 @@ function Navbar() {
   )
 }
 
-expor default Navbar
+export default Navbar
