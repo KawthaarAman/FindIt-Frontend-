@@ -13,6 +13,7 @@ import AllItems from "./pages/items/AllItems"
 import ItemDetails from "./pages/items/ItemDetails"
 import AddItem from "./pages/items/AddItem"
 import MyItems from "./pages/items/MyItems"
+import EditItem from "./pages/items/EditItem"
 
 import SubmitClaim from "./pages/claims/SubmitClaim"
 import MyClaims from "./pages/claims/MyClaims"
@@ -38,6 +39,8 @@ function App() {
         <Route path="/items/new" element={<ProtectedRoute><AddItem /></ProtectedRoute>}/>
 
         <Route path="/my-items" element={<ProtectedRoute><MyItems /></ProtectedRoute>}/>
+        
+        <Route path="/items/:itemId/edit" element={ <ProtectedRoute> <EditItem /></ProtectedRoute>}/>
 
         <Route path="/items/:itemId/claim" element={<ProtectedRoute><SubmitClaim /></ProtectedRoute>}/>
 
