@@ -1,9 +1,30 @@
 import { useEffect, useState } from "react"
 import { useParams, Link, useNavigate } from "react-router"
+import {
+  MapContainer,
+  TileLayer,
+  Marker
+} from "react-leaflet"
+import L from "leaflet"
+import "leaflet/dist/leaflet.css"
 import { getItemById, deleteItem } from "../../services/itemService"
 import { useAuth } from "../../context/AuthContext"
 
 const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL
+
+const selectedIcon = L.divIcon({
+  className: "selected-map-marker",
+  html: `<div style="
+    background: #494460;
+    width: 20px;
+    height: 20px;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  "></div>`,
+  iconSize: [26, 26],
+  iconAnchor: [13, 13]
+})
 
 function ItemDetails() {
   const { itemId } = useParams()
@@ -66,6 +87,12 @@ function ItemDetails() {
       : `${BACKEND_URL}${item.imageUrl}`
     : ""
 
+  const hasLocation =
+    item.latitude !== undefined &&
+    item.longitude !== undefined &&
+    Number.isFinite(Number(item.latitude)) &&
+    Number.isFinite(Number(item.longitude))
+
   return (
     <main className="item-details-page">
       <Link to="/items" className="back-link">
@@ -104,6 +131,43 @@ function ItemDetails() {
             <p><strong>Type:</strong> {item.type}</p>
             <p><strong>Status:</strong> {item.status}</p>
           </div>
+        </section>
+
+        <section className="details-box">
+          <h2>Item Location</h2>
+          <p>{item.location}</p>
+
+          {hasLocation ? (
+            <MapContainer
+              center={[
+                Number(item.latitude),
+                Number(item.longitude)
+              ]}
+              zoom={15}
+              scrollWheelZoom={false}
+              style={{
+                height: "350px",
+                width: "100%",
+                borderRadius: "12px",
+                marginTop: "12px"
+              }}
+            >
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+
+              <Marker
+                position={[
+                  Number(item.latitude),
+                  Number(item.longitude)
+                ]}
+                icon={selectedIcon}
+              />
+            </MapContainer>
+          ) : (
+            <p>Location map is not available for this item.</p>
+          )}
         </section>
 
         <section className="details-box">

@@ -1,8 +1,58 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router"
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  useMapEvents,
+  useMap
+} from "react-leaflet"
+import L from "leaflet"
+import "leaflet/dist/leaflet.css"
 import { getItemById, updateItem } from "../../services/itemService"
 
 const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL
+
+const defaultCenter = [26.0667, 50.5577]
+
+const selectedIcon = L.divIcon({
+  className: "selected-map-marker",
+  html: `<div style="
+    background: #494460;
+    width: 20px;
+    height: 20px;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  "></div>`,
+  iconSize: [26, 26],
+  iconAnchor: [13, 13]
+})
+
+function LocationSelector({ onSelect }) {
+  useMapEvents({
+    click(event) {
+      onSelect(event.latlng)
+    }
+  })
+
+  return null
+}
+
+function MapCenter({ coordinates }) {
+  const map = useMap()
+
+  useEffect(() => {
+    if (coordinates) {
+      map.setView(
+        [coordinates.latitude, coordinates.longitude],
+        15
+      )
+    }
+  }, [coordinates, map])
+
+  return null
+}
 
 function EditItem() {
   const { itemId } = useParams()
@@ -16,6 +66,8 @@ function EditItem() {
     date: "",
     type: "Lost"
   })
+
+  const [coordinates, setCoordinates] = useState(null)
 
   const [image, setImage] = useState(null)
   const [currentImage, setCurrentImage] = useState("")
@@ -41,6 +93,16 @@ function EditItem() {
           type: item.type || "Lost"
         })
 
+        if (
+          item.latitude !== undefined &&
+          item.longitude !== undefined
+        ) {
+          setCoordinates({
+            latitude: Number(item.latitude),
+            longitude: Number(item.longitude)
+          })
+        }
+
         setCurrentImage(
           item.imageUrl
             ? item.imageUrl.startsWith("http")
@@ -63,6 +125,15 @@ function EditItem() {
       ...formData,
       [event.target.name]: event.target.value
     })
+  }
+
+  function handleMapClick(position) {
+    setCoordinates({
+      latitude: position.lat,
+      longitude: position.lng
+    })
+
+    setError("")
   }
 
   function handleImageChange(event) {
@@ -90,6 +161,11 @@ function EditItem() {
   async function handleSubmit(event) {
     event.preventDefault()
 
+    if (!coordinates) {
+      setError("Please select the location on the map.")
+      return
+    }
+
     try {
       setSubmitting(true)
       setError("")
@@ -99,6 +175,9 @@ function EditItem() {
       Object.keys(formData).forEach((key) => {
         data.append(key, formData[key])
       })
+
+      data.append("latitude", coordinates.latitude)
+      data.append("longitude", coordinates.longitude)
 
       if (image) {
         data.append("image", image)
@@ -184,14 +263,64 @@ function EditItem() {
         </div>
 
         <div>
-          <label htmlFor="location">Location:</label>
+          <label htmlFor="location">Location Name:</label>
           <input
             id="location"
             name="location"
             value={formData.location}
             onChange={handleChange}
+            placeholder="Example: Seef Mall"
             required
           />
+        </div>
+
+        <div>
+          <label>Select Location on Map:</label>
+          <p>Click on the map to change the item's location.</p>
+
+          <MapContainer
+            center={
+              coordinates
+                ? [coordinates.latitude, coordinates.longitude]
+                : defaultCenter
+            }
+            zoom={coordinates ? 15 : 11}
+            style={{
+              height: "350px",
+              width: "100%",
+              borderRadius: "12px",
+              marginTop: "10px"
+            }}
+          >
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+
+            <LocationSelector onSelect={handleMapClick} />
+
+            <MapCenter coordinates={coordinates} />
+
+            {coordinates && (
+              <Marker
+                position={[
+                  coordinates.latitude,
+                  coordinates.longitude
+                ]}
+                icon={selectedIcon}
+              />
+            )}
+          </MapContainer>
+
+          {coordinates ? (
+            <p>
+              Selected coordinates:{" "}
+              {coordinates.latitude.toFixed(5)},{" "}
+              {coordinates.longitude.toFixed(5)}
+            </p>
+          ) : (
+            <p>No location selected yet. Please select it on the map.</p>
+          )}
         </div>
 
         <div>

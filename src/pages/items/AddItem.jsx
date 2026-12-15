@@ -1,6 +1,40 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  useMapEvents
+} from "react-leaflet"
+import L from "leaflet"
+import "leaflet/dist/leaflet.css"
 import { createItem } from "../../services/itemService"
+
+const defaultCenter = [26.0667, 50.5577]
+
+const selectedIcon = L.divIcon({
+  className: "selected-map-marker",
+  html: `<div style="
+    background: #494460;
+    width: 20px;
+    height: 20px;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  "></div>`,
+  iconSize: [26, 26],
+  iconAnchor: [13, 13]
+})
+
+function LocationSelector({ onSelect }) {
+  useMapEvents({
+    click(event) {
+      onSelect(event.latlng)
+    }
+  })
+
+  return null
+}
 
 function AddItem() {
   const navigate = useNavigate()
@@ -9,6 +43,7 @@ function AddItem() {
   const [submitting, setSubmitting] = useState(false)
   const [image, setImage] = useState(null)
   const [preview, setPreview] = useState("")
+  const [coordinates, setCoordinates] = useState(null)
 
   const [formData, setFormData] = useState({
     title: "",
@@ -26,6 +61,15 @@ function AddItem() {
       ...formData,
       [event.target.name]: event.target.value
     })
+  }
+
+  function handleMapClick(position) {
+    setCoordinates({
+      latitude: position.lat,
+      longitude: position.lng
+    })
+
+    setError("")
   }
 
   function handleImageChange(event) {
@@ -53,6 +97,11 @@ function AddItem() {
   async function handleSubmit(event) {
     event.preventDefault()
 
+    if (!coordinates) {
+      setError("Please select the location on the map.")
+      return
+    }
+
     try {
       setSubmitting(true)
       setError("")
@@ -62,6 +111,9 @@ function AddItem() {
       Object.keys(formData).forEach((key) => {
         data.append(key, formData[key])
       })
+
+      data.append("latitude", coordinates.latitude)
+      data.append("longitude", coordinates.longitude)
 
       if (image) {
         data.append("image", image)
@@ -83,7 +135,7 @@ function AddItem() {
     <main>
       <h1>Report an Item</h1>
 
-      <p className="error">{error}</p>
+      {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleSubmit}>
         <div>
@@ -157,15 +209,59 @@ function AddItem() {
         </div>
 
         <div>
-          <label htmlFor="location">Location:</label>
+          <label htmlFor="location">Location Name:</label>
           <input
             type="text"
             id="location"
             name="location"
             value={formData.location}
             onChange={handleChange}
+            placeholder="Example: Seef Mall"
             required
           />
+        </div>
+
+        <div>
+          <label>Select Location on Map:</label>
+          <p>Click on the map to mark where the item was lost or found.</p>
+
+          <MapContainer
+            center={defaultCenter}
+            zoom={11}
+            style={{
+              height: "350px",
+              width: "100%",
+              borderRadius: "12px",
+              marginTop: "10px"
+            }}
+          >
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+
+            <LocationSelector onSelect={handleMapClick} />
+
+            {coordinates && (
+              <Marker
+                position={[
+                  coordinates.latitude,
+                  coordinates.longitude
+                ]}
+                icon={selectedIcon}
+              />
+            )}
+          </MapContainer>
+
+          {coordinates ? (
+            <p>
+              Selected coordinates:{" "}
+              {coordinates.latitude.toFixed(5)},{" "}
+              {coordinates.longitude.toFixed(5)}
+            </p>
+          ) : (
+            <p>No location selected yet.</p>
+          )}
         </div>
 
         <div>
