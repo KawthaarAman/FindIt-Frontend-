@@ -1268,3 +1268,294 @@ main:has(> h1:first-child) > section:not(:has(> article)) p {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =================================
+   SIGN IN PAGE
+================================= */
+
+main:has(> h1 + p.error + form) {
+  width: min(620px, 92%);
+  max-width: 620px;
+  margin: 65px auto;
+  padding: 40px 45px;
+  background: #FFFFFF;
+  border: 1px solid #E5E0EB;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(55, 52, 66, 0.08);
+}
+
+/* Heading */
+
+main:has(> h1 + p.error + form) > h1 {
+  color: #494460;
+  font-size: 34px;
+  text-align: center;
+  margin: 0 0 25px;
+}
+
+/* Error Message */
+
+main:has(> h1 + p.error + form) > p.error:empty {
+  display: none;
+}
+
+main:has(> h1 + p.error + form) > p.error:not(:empty) {
+  background: #FBEDEF;
+  color: #A74354;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Form */
+
+main:has(> h1 + p.error + form) form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Input Groups */
+
+main:has(> h1 + p.error + form) form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+main:has(> h1 + p.error + form) label {
+  color: #373442;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Inputs */
+
+main:has(> h1 + p.error + form) input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  background: #FAF9F6;
+  color: #373442;
+  border: 1px solid #DED9E5;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+main:has(> h1 + p.error + form) input:focus {
+  border-color: #9188AA;
+  box-shadow: 0 0 0 3px rgba(145, 136, 170, 0.15);
+}
+
+/* Buttons Container */
+
+main:has(> h1 + p.error + form) form > div:last-child {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+/* Buttons */
+
+main:has(> h1 + p.error + form) button {
+  min-width: 110px;
+  padding: 12px 22px;
+  background: #494460;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+main:has(> h1 + p.error + form) button:hover {
+  background: #716987;
+  transform: translateY(-2px);
+}
+
+main:has(> h1 + p.error + form) button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  main:has(> h1 + p.error + form) {
+    width: 92%;
+    margin: 30px auto;
+    padding: 25px 20px;
+  }
+
+  main:has(> h1 + p.error + form) > h1 {
+    font-size: 28px;
+  }
+
+  main:has(> h1 + p.error + form) form > div:last-child {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* =================================
+   SIGN UP PAGE
+================================= */
+
+main:has(> h1 + p.error + form > div:nth-child(4)) {
+  max-width: 680px;
+  width: min(680px, 92%);
+  padding: 40px 45px;
+  margin: 45px auto;
+}
+
+main:has(> h1 + p.error + form > div:nth-child(4)) > h1 {
+  text-align: center;
+  color: #494460;
+  margin-bottom: 25px;
+}
+
+main:has(> h1 + p.error + form > div:nth-child(4)) form {
+  gap: 17px;
+}
+
+main:has(> h1 + p.error + form > div:nth-child(4)) input {
+  min-height: 48px;
+  width: 100%;
+}
+
+main:has(> h1 + p.error + form > div:nth-child(4)) form > div:last-child {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  main:has(> h1 + p.error + form > div:nth-child(4)) {
+    width: 92%;
+    padding: 25px 20px;
+    margin: 30px auto;
+  }
+}
+
+
+/* How FindIt Works - Improved Contrast */
+
+.how-it-works {
+  padding: 45px 0;
+}
+
+.how-it-works > h2 {
+  color: #494460;
+  margin-bottom: 28px;
+}
+
+.steps > div {
+  background: #F0EDF4;
+  border: 1px solid #D8D2E4;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 20px rgba(73, 68, 96, 0.08);
+  transition: 0.25s ease;
+}
+
+.steps > div:hover {
+  background: #E8E3F0;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(73, 68, 96, 0.13);
+}
+
+.steps > div h3 {
+  color: #494460;
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.steps > div p {
+  color: #494460;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+
+/* ==============================
+   Dashboard - Quick Actions
+================================ */
+
+.action-card {
+  background: #E3DEEC;
+  border: 1px solid #CDC5DC;
+  color: #373442;
+  box-shadow: 0 5px 15px rgba(73, 68, 96, 0.09);
+  transition: 0.25s ease;
+}
+
+.action-card:hover {
+  background: #D8D2E4;
+  border-color: #B9AECF;
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px rgba(73, 68, 96, 0.14);
+}
+
+.action-card h3 {
+  color: #494460;
+}
+
+.action-card p {
+  color: #494460;
+}
+
+.action-arrow {
+  color: #494460;
+}
+
+
+/* ==============================
+   Dashboard - Recently Reported
+================================ */
+
+.recent-item-card {
+  background: #EAE6F0;
+  border: 1px solid #D4CCDF;
+  box-shadow: 0 5px 16px rgba(73, 68, 96, 0.09);
+  transition: 0.25s ease;
+}
+
+.recent-item-card:hover {
+  background: #DED8E9;
+  border-color: #C4BAD5;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(73, 68, 96, 0.14);
+}
+
+.recent-item-info h3,
+.recent-item-info h2 {
+  color: #373442;
+}
+
+.recent-item-info p {
+  color: #494460;
+  font-weight: 500;
+}
+
+.recent-item-type {
+  background: #D8D2E4;
+  color: #494460;
+  font-weight: 700;
+}
+
+.recent-item-placeholder {
+  background: #D8D2E4;
+  color: #494460;
+}
