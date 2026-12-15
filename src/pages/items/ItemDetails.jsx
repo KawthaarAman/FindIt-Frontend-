@@ -3,6 +3,8 @@ import { useParams, Link, useNavigate } from "react-router"
 import { getItemById, deleteItem } from "../../services/itemService"
 import { useAuth } from "../../context/AuthContext"
 
+const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL
+
 function ItemDetails() {
   const { itemId } = useParams()
   const { user } = useAuth()
@@ -58,6 +60,12 @@ function ItemDetails() {
     user &&
     !isOwner
 
+  const imageSrc = item.imageUrl
+    ? item.imageUrl.startsWith("http")
+      ? item.imageUrl
+      : `${BACKEND_URL}${item.imageUrl}`
+    : ""
+
   return (
     <main className="item-details-page">
       <Link to="/items" className="back-link">
@@ -68,9 +76,9 @@ function ItemDetails() {
         <h1>{item.title}</h1>
 
         <div className="item-details-image">
-          {item.imageUrl ? (
+          {imageSrc ? (
             <img
-              src={item.imageUrl}
+              src={imageSrc}
               alt={item.title}
             />
           ) : (

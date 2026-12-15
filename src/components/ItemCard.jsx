@@ -1,11 +1,19 @@
 import { Link } from "react-router"
 
+const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL
+
 function ItemCard({ item }) {
+  const imageSrc = item.imageUrl
+    ? item.imageUrl.startsWith("http")
+      ? item.imageUrl
+      : `${BACKEND_URL}${item.imageUrl}`
+    : ""
+
   return (
     <article>
-      {item.imageUrl ? (
+      {imageSrc ? (
         <img
-          src={item.imageUrl}
+          src={imageSrc}
           alt={item.title}
           width="200"
         />

@@ -7,11 +7,12 @@ function AddItem() {
 
   const [error, setError] = useState("")
   const [submitting, setSubmitting] = useState(false)
+  const [image, setImage] = useState(null)
+  const [preview, setPreview] = useState("")
 
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    imageUrl: "",
     category: "",
     location: "",
     date: "",
@@ -27,13 +28,46 @@ function AddItem() {
     })
   }
 
+  function handleImageChange(event) {
+    const selectedImage = event.target.files[0]
+
+    if (!selectedImage) return
+
+    if (!selectedImage.type.startsWith("image/")) {
+      setError("Please select a valid image.")
+      event.target.value = ""
+      return
+    }
+
+    if (selectedImage.size > 5 * 1024 * 1024) {
+      setError("Image size must be less than 5MB.")
+      event.target.value = ""
+      return
+    }
+
+    setError("")
+    setImage(selectedImage)
+    setPreview(URL.createObjectURL(selectedImage))
+  }
+
   async function handleSubmit(event) {
     event.preventDefault()
 
     try {
       setSubmitting(true)
+      setError("")
 
-      await createItem(formData)
+      const data = new FormData()
+
+      Object.keys(formData).forEach((key) => {
+        data.append(key, formData[key])
+      })
+
+      if (image) {
+        data.append("image", image)
+      }
+
+      await createItem(data)
 
       navigate("/my-items")
     } catch (err) {
@@ -76,15 +110,31 @@ function AddItem() {
         </div>
 
         <div>
-          <label htmlFor="imageUrl">Image URL:</label>
+          <label htmlFor="image">Upload Image:</label>
           <input
-            type="url"
-            id="imageUrl"
-            name="imageUrl"
-            value={formData.imageUrl}
-            onChange={handleChange}
+            type="file"
+            id="image"
+            name="image"
+            accept="image/*"
+            onChange={handleImageChange}
           />
         </div>
+
+        {preview && (
+          <div>
+            <p>Image Preview:</p>
+            <img
+              src={preview}
+              alt="Selected item"
+              width="200"
+              style={{
+                display: "block",
+                objectFit: "cover",
+                borderRadius: "12px"
+              }}
+            />
+          </div>
+        )}
 
         <div>
           <label htmlFor="category">Category:</label>

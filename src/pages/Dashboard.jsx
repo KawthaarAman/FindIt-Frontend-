@@ -4,6 +4,8 @@ import { useAuth } from "../context/AuthContext"
 import { getAllItems } from "../services/itemService"
 import { getAllClaims } from "../services/claimService"
 
+const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL
+
 function Dashboard() {
   const { user, loading: authLoading } = useAuth()
 
@@ -173,24 +175,32 @@ function Dashboard() {
           </div>
         ) : (
           <div className="recent-items-grid">
-            {recentItems.map((item) => (
-              <article className="recent-item-card" key={item._id}>
-                {item.imageUrl ? (
-                  <img src={item.imageUrl} alt={item.title} />
-                ) : (
-                  <div className="recent-item-placeholder">⌕</div>
-                )}
+            {recentItems.map((item) => {
+              const imageSrc = item.imageUrl
+                ? item.imageUrl.startsWith("http")
+                  ? item.imageUrl
+                  : `${BACKEND_URL}${item.imageUrl}`
+                : ""
 
-                <div className="recent-item-info">
-                  <span className="recent-item-type">{item.type}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.location}</p>
-                  <Link to={`/items/${item._id}`}>
-                    View Details →
-                  </Link>
-                </div>
-              </article>
-            ))}
+              return (
+                <article className="recent-item-card" key={item._id}>
+                  {imageSrc ? (
+                    <img src={imageSrc} alt={item.title} />
+                  ) : (
+                    <div className="recent-item-placeholder">⌕</div>
+                  )}
+
+                  <div className="recent-item-info">
+                    <span className="recent-item-type">{item.type}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.location}</p>
+                    <Link to={`/items/${item._id}`}>
+                      View Details →
+                    </Link>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         )}
       </section>

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react"
-import { Link, useNavigate } from "react-router"
+import { Link } from "react-router"
 import { getAllItems, deleteItem } from "../../services/itemService"
 import { useAuth } from "../../context/AuthContext"
+
+const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL
 
 function MyItems() {
   const { user } = useAuth()
@@ -74,32 +76,43 @@ function MyItems() {
         </section>
       ) : (
         <section>
-          {items.map((item) => (
-            <article key={item._id}>
-              {item.imageUrl && (
-                <img
-                  src={item.imageUrl}
-                  alt={item.title}
-                  width="200"
-                />
-              )}
+          {items.map((item) => {
+            const imageSrc = item.imageUrl
+              ? item.imageUrl.startsWith("http")
+                ? item.imageUrl
+                : `${BACKEND_URL}${item.imageUrl}`
+              : ""
 
-              <h2>{item.title}</h2>
-              <p>{item.description}</p>
-              <p>Category: {item.category}</p>
-              <p>Location: {item.location}</p>
-              <p>Type: {item.type}</p>
-              <p>Status: {item.status}</p>
+            return (
+              <article key={item._id}>
+                {imageSrc && (
+                  <img
+                    src={imageSrc}
+                    alt={item.title}
+                    width="200"
+                  />
+                )}
 
-              <Link to={`/items/${item._id}`}>
-                View Details
-              </Link>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+                <p>Category: {item.category}</p>
+                <p>Location: {item.location}</p>
+                <p>Type: {item.type}</p>
+                <p>Status: {item.status}</p>
 
-              <button onClick={() => handleDelete(item._id)}>
-                Delete
-              </button>
-            </article>
-          ))}
+                <Link to={`/items/${item._id}`}>
+                  View Details
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => handleDelete(item._id)}
+                >
+                  Delete
+                </button>
+              </article>
+            )
+          })}
         </section>
       )}
     </main>

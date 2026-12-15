@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router"
 import { getItemById, updateItem } from "../../services/itemService"
 
+const BACKEND_URL = import.meta.env.VITE_BACK_END_SERVER_URL
+
 function EditItem() {
   const { itemId } = useParams()
   const navigate = useNavigate()
@@ -9,12 +11,15 @@ function EditItem() {
   const [formData, setFormData] = useState({
     title: "",
     description: "",
-    imageUrl: "",
     category: "",
     location: "",
     date: "",
     type: "Lost"
   })
+
+  const [image, setImage] = useState(null)
+  const [currentImage, setCurrentImage] = useState("")
+  const [preview, setPreview] = useState("")
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -28,12 +33,21 @@ function EditItem() {
         setFormData({
           title: item.title || "",
           description: item.description || "",
-          imageUrl: item.imageUrl || "",
           category: item.category || "",
           location: item.location || "",
-          date: item.date ? new Date(item.date).toISOString().split("T")[0] : "",
+          date: item.date
+            ? new Date(item.date).toISOString().split("T")[0]
+            : "",
           type: item.type || "Lost"
         })
+
+        setCurrentImage(
+          item.imageUrl
+            ? item.imageUrl.startsWith("http")
+              ? item.imageUrl
+              : `${BACKEND_URL}${item.imageUrl}`
+            : ""
+        )
       } catch (err) {
         setError(err.response?.data?.message || "Failed to load item")
       } finally {
@@ -51,6 +65,28 @@ function EditItem() {
     })
   }
 
+  function handleImageChange(event) {
+    const selectedImage = event.target.files[0]
+
+    if (!selectedImage) return
+
+    if (!selectedImage.type.startsWith("image/")) {
+      setError("Please select a valid image.")
+      event.target.value = ""
+      return
+    }
+
+    if (selectedImage.size > 5 * 1024 * 1024) {
+      setError("Image size must be less than 5MB.")
+      event.target.value = ""
+      return
+    }
+
+    setError("")
+    setImage(selectedImage)
+    setPreview(URL.createObjectURL(selectedImage))
+  }
+
   async function handleSubmit(event) {
     event.preventDefault()
 
@@ -58,7 +94,17 @@ function EditItem() {
       setSubmitting(true)
       setError("")
 
-      await updateItem(itemId, formData)
+      const data = new FormData()
+
+      Object.keys(formData).forEach((key) => {
+        data.append(key, formData[key])
+      })
+
+      if (image) {
+        data.append("image", image)
+      }
+
+      await updateItem(itemId, data)
 
       navigate(`/items/${itemId}`)
     } catch (err) {
@@ -74,66 +120,104 @@ function EditItem() {
     <main>
       <h1>Edit Item</h1>
 
-      {error && <p>{error}</p>}
+      {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleSubmit}>
-        <label>Title</label>
-        <input
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          required
-        />
+        <div>
+          <label htmlFor="title">Title:</label>
+          <input
+            id="title"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-        <label>Description</label>
-        <textarea
-          name="description"
-          value={formData.description}
-          onChange={handleChange}
-          required
-        />
+        <div>
+          <label htmlFor="description">Description:</label>
+          <textarea
+            id="description"
+            name="description"
+            value={formData.description}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-        <label>Image URL</label>
-        <input
-          name="imageUrl"
-          value={formData.imageUrl}
-          onChange={handleChange}
-        />
+        <div>
+          <label htmlFor="image">Upload New Image:</label>
+          <input
+            type="file"
+            id="image"
+            name="image"
+            accept="image/*"
+            onChange={handleImageChange}
+          />
+        </div>
 
-        <label>Category</label>
-        <input
-          name="category"
-          value={formData.category}
-          onChange={handleChange}
-          required
-        />
+        {(preview || currentImage) && (
+          <div>
+            <p>{preview ? "New Image Preview:" : "Current Image:"}</p>
+            <img
+              src={preview || currentImage}
+              alt="Item"
+              width="200"
+              style={{
+                display: "block",
+                objectFit: "cover",
+                borderRadius: "12px"
+              }}
+            />
+          </div>
+        )}
 
-        <label>Location</label>
-        <input
-          name="location"
-          value={formData.location}
-          onChange={handleChange}
-          required
-        />
+        <div>
+          <label htmlFor="category">Category:</label>
+          <input
+            id="category"
+            name="category"
+            value={formData.category}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-        <label>Date</label>
-        <input
-          type="date"
-          name="date"
-          value={formData.date}
-          onChange={handleChange}
-          required
-        />
+        <div>
+          <label htmlFor="location">Location:</label>
+          <input
+            id="location"
+            name="location"
+            value={formData.location}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-        <label>Type</label>
-        <select
-          name="type"
-          value={formData.type}
-          onChange={handleChange}
-        >
-          <option value="Lost">Lost</option>
-          <option value="Found">Found</option>
-        </select>
+        <div>
+          <label htmlFor="date">Date:</label>
+          <input
+            type="date"
+            id="date"
+            name="date"
+            value={formData.date}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div>
+          <label htmlFor="type">Type:</label>
+          <select
+            id="type"
+            name="type"
+            value={formData.type}
+            onChange={handleChange}
+          >
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+          </select>
+        </div>
 
         <button type="submit" disabled={submitting}>
           {submitting ? "Saving..." : "Save Changes"}
